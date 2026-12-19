@@ -285,7 +285,7 @@ export function Footer() {
       <div className="halo -top-24 left-1/3 h-64 w-64 bg-blush-glow/50" />
       <div className="relative mx-auto flex max-w-4xl flex-col items-center gap-5">
         <span className="text-white">
-          <LogoMark className="h-16 w-16" />
+          <LogoMark className="h-16 w-16" tone="light" />
         </span>
         <div>
           <p className="text-xl font-black text-white">دره فلاورد</p>

@@ -2,61 +2,36 @@ import { useId } from "react";
 import { BRAND } from "../config";
 import { TABBY_WORDMARK_PATH, TAMARA_WORDMARK_PATH } from "./logoPaths";
 
-/* ---------- علامة دره فلاورد: باقة ورد تنبثق من صندوق الهدية (رسم خطي) ---------- */
-const MARK_PATHS = [
-  // صندوق الهدية وغطاؤه المفتوح
-  "M36 86 V100 Q36 108 44 108 H80 Q88 108 88 100 V70",
-  "M50 108 L104 48 C105 45 109 43 111 46 C113 49 109 52 106 50",
-  "M88 70 L101 54",
-  // الساق
-  "M56 92 C56 80 57 66 55 50",
-  // الورقتان
-  "M56 80 C47 84 35 80 29 70 C39 66 51 70 56 80 Z",
-  "M56 80 C48 76 40 73 34 71",
-  "M56 80 C58 72 62 66 68 62 C70 69 66 77 56 80 Z",
-  "M56 80 C61 74 64 70 66 66",
-  // البرعم وقلبه
-  "M54 48 C45 40 41 26 46 10 C52 22 57 36 54 48 Z",
-  "M46.5 36 C46.5 31 46 26 47.5 21 C50.5 25 51.5 31 51.5 36 Z",
-  // الورقة الجانبية والخصلة المتعرجة
-  "M48 44 C40 42 34 34 34 24 C42 28 47 36 48 44 Z",
-  "M46 44 C38 47 28 44 24 38 C21 33 25 29 28 32 C30 34 28 37 26 36",
-  // الوردة
-  "M72 24 A3 3 0 0 1 72 30 A4.5 4.5 0 0 1 72 21 A6 6 0 0 1 72 33 A8 8 0 0 1 72 17",
-  "M72 17 C81 16 87 24 83 33 C80 39 73 41 67 38",
-  "M67 18 C61 22 60 31 64 36 C66 39 70 41 74 40",
-  "M55 50 C60 47 66 44 70 41",
-];
-const MARK_FILLED_INDEX = 9;
+const LOGO = {
+  mark: "/brand/logo-mark.png",
+  markLight: "/brand/logo-mark-light.png",
+  lockup: "/brand/logo-lockup.png",
+  lockupLight: "/brand/logo-lockup-light.png",
+  full: "/brand/logo-full.png",
+  fullLight: "/brand/logo-full-light.png",
+};
 
-export function BrandMark({ className = "h-12 w-12" }: { className?: string }) {
+type MarkProps = { className?: string; tone?: "dark" | "light" };
+
+export function BrandMark({ className = "h-12 w-12", tone = "dark" }: MarkProps) {
   return (
-    <svg viewBox="0 0 128 128" className={className} aria-hidden="true">
-      <g
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={2.6}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        transform="translate(0 5)"
-      >
-        {MARK_PATHS.map((d, i) => (
-          <path key={i} d={d} fill={i === MARK_FILLED_INDEX ? "currentColor" : "none"} />
-        ))}
-      </g>
-    </svg>
+    <img
+      src={tone === "light" ? LOGO.markLight : LOGO.mark}
+      alt=""
+      aria-hidden="true"
+      className={`object-contain ${className}`}
+    />
   );
 }
 
-/* ---------- الشعار الكامل: العلامة + دره فلاورد + DORA FLOWARD ---------- */
-export function BrandLockup({ color = "text-[#141414]", className = "" }: { color?: string; className?: string }) {
+/* ---------- الشعار الكامل: العلامة + دره فلاورد + DORH FLOWARD ---------- */
+export function BrandLockup({ className = "" }: { className?: string }) {
   return (
-    <div className={`flex flex-col items-center text-center ${color} ${className}`}>
-      <BrandMark className="h-28 w-28" />
-      <span className="ink mt-1 text-[36px] leading-[1.35]">{BRAND.ar}</span>
-      <span className="font-logo mt-1 text-[17px] leading-[1.4] tracking-[0.26em]">{BRAND.en}</span>
-      <span className="font-logo mt-0.5 text-[12px] leading-[1.4] tracking-[0.2em]">{BRAND.tagline}</span>
-    </div>
+    <img
+      src={LOGO.full}
+      alt={`${BRAND.ar} — ${BRAND.en}`}
+      className={`mx-auto h-auto w-full max-w-[300px] ${className}`}
+    />
   );
 }
 
@@ -67,13 +42,9 @@ export function BrandHeader() {
       <a
         href="#top"
         aria-label={BRAND.ar}
-        className="logo-glow flex items-center gap-2.5 transition-transform duration-300 hover:-translate-y-0.5 active:scale-[0.98]"
+        className="logo-glow flex items-center transition-transform duration-300 hover:-translate-y-0.5 active:scale-[0.98]"
       >
-        <BrandMark className="h-12 w-12 shrink-0 text-white" />
-        <span className="flex flex-col items-start leading-none">
-          <span className="ink text-[18px] leading-[1.5] text-white">{BRAND.ar}</span>
-          <span className="font-logo text-[12px] tracking-[0.2em] text-[#F2CBD6]">{BRAND.en}</span>
-        </span>
+        <img src={LOGO.lockupLight} alt={BRAND.ar} className="h-14 w-auto object-contain sm:h-16" />
       </a>
     </header>
   );
