@@ -1,0 +1,265 @@
+@import "tailwindcss";
+@import "./fonts.css";
+
+@theme {
+  --color-pearl: #fffdf9;
+  --color-blush: #fff1f4;
+  --color-blush-deep: #ffe4eb;
+  --color-blush-glow: #ffd8e3;
+  /* عنابي فاتح مبهج بدل العنابي المخملي الغامق */
+  --color-wine: #8b3a5c;
+  --color-mocha: #7a5f68;
+  /* روز فاتح مشرق بدل الأحمر القاتم */
+  --color-rose: #ef6f97;
+  --color-rose-deep: #d63462;
+  --color-champagne: #fbf3e4;
+  --color-gold: #a3761f;
+  --color-gold-light: #f0d69b;
+
+  --font-sans: "Hacen Tunisia Lt", "Tajawal", "Segoe UI", system-ui,
+    -apple-system, sans-serif;
+  --font-display: "Cormorant Garamond", "Hacen Tunisia Lt", "Times New Roman",
+    serif;
+
+  --radius-card: 22px;
+
+  --shadow-rose-glow: 0 16px 40px -14px rgba(239, 111, 151, 0.55);
+  --shadow-soft: 0 18px 45px -20px rgba(139, 58, 92, 0.25);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-pearl);
+    color: var(--color-mocha);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-wine);
+    line-height: 1.45;
+  }
+
+  ::selection {
+    background: var(--color-rose);
+    color: #fff;
+  }
+
+  /* شريط التمرير الناعم */
+  ::-webkit-scrollbar {
+    width: 9px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-blush);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #ff8fb2, #d63462);
+    border-radius: 999px;
+  }
+}
+
+/* ============ الأزرار اللامعة ============ */
+.btn-wa {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-image: linear-gradient(135deg, #ff8fb2 0%, #ef5c8c 55%, #d63462 100%);
+  color: #fff;
+  box-shadow:
+    0 14px 30px -12px rgba(239, 95, 140, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.btn-wa::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 55%);
+  pointer-events: none;
+}
+
+.btn-wa::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  bottom: -50%;
+  width: 55%;
+  left: -70%;
+  background: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-18deg);
+  animation: shimmer 3.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes shimmer {
+  0% {
+    left: -70%;
+  }
+  45% {
+    left: 130%;
+  }
+  100% {
+    left: 130%;
+  }
+}
+
+.btn-wa:hover {
+  transform: translateY(-2px) scale(1.015);
+  box-shadow:
+    0 20px 40px -14px rgba(239, 95, 140, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.btn-wa:active {
+  transform: scale(0.985);
+}
+
+.btn-call {
+  background: linear-gradient(180deg, #ffffff 0%, #fff8fa 100%);
+  border: 1.5px solid #d63462;
+  color: var(--color-wine);
+  box-shadow: 0 10px 26px -16px rgba(139, 58, 92, 0.35);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.btn-call:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(180deg, #fff1f4 0%, #ffe9ef 100%);
+  box-shadow: 0 16px 34px -18px rgba(239, 111, 151, 0.6);
+}
+
+/* ============ بطاقات ============ */
+.card-pearl {
+  background: linear-gradient(180deg, #ffffff 0%, #fff8fa 100%);
+  border: 1px solid rgba(239, 111, 151, 0.18);
+  box-shadow: 0 18px 45px -26px rgba(139, 58, 92, 0.3);
+}
+
+.badge-gold {
+  background: linear-gradient(180deg, #fdf7e8 0%, #fbf3e4 100%);
+  border: 1px solid rgba(138, 98, 24, 0.22);
+  color: var(--color-gold);
+}
+
+.halo {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(70px);
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+/* شعار فيستيا الوهمي قبل التحميل */
+.wistia-shell {
+  background-size: cover;
+  background-position: center;
+  filter: saturate(1.05);
+}
+
+/* ============ حركات الظهور ============ */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.animate-floaty {
+  animation: floaty 5s ease-in-out infinite;
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 111, 151, 0.42);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(239, 111, 151, 0);
+  }
+}
+
+.animate-soft-pulse {
+  animation: soft-pulse 2.6s ease-out infinite;
+}
+
+@keyframes bounce-down {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateY(7px);
+    opacity: 1;
+  }
+}
+
+.animate-bounce-down {
+  animation: bounce-down 1.8s ease-in-out infinite;
+}
+
+/* فيديو الخلفية */
+.hero-media {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: max(100vw, 56.25vh);
+  aspect-ratio: 9 / 16;
+  pointer-events: none;
+}
+
+.hero-media wistia-player {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-wa::after,
+  .animate-floaty,
+  .animate-soft-pulse,
+  .animate-bounce-down {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
