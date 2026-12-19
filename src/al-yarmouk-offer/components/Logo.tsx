@@ -1,7 +1,7 @@
 const LOGO = {
-  mark: "/brand/logo-mark.png",
+  mark: "/brand/logo-mark-transparent.png",
   markLight: "/brand/logo-mark-light.png",
-  lockup: "/brand/logo-lockup.png",
+  lockup: "/brand/logo-lockup-transparent.png",
   lockupLight: "/brand/logo-lockup-light.png",
 };
 
@@ -25,9 +25,9 @@ type LogoProps = {
 };
 
 const sizes = {
-  sm: "h-10",
-  md: "h-12",
-  lg: "h-20",
+  sm: "h-12",
+  md: "h-14",
+  lg: "h-24",
 };
 
 export default function Logo({ tone = "dark", size = "md", className = "" }: LogoProps) {

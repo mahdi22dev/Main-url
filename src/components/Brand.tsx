@@ -3,11 +3,11 @@ import { BRAND } from "../config";
 import { TABBY_WORDMARK_PATH, TAMARA_WORDMARK_PATH } from "./logoPaths";
 
 const LOGO = {
-  mark: "/brand/logo-mark.png",
+  mark: "/brand/logo-mark-transparent.png",
   markLight: "/brand/logo-mark-light.png",
-  lockup: "/brand/logo-lockup.png",
+  lockup: "/brand/logo-lockup-transparent.png",
   lockupLight: "/brand/logo-lockup-light.png",
-  full: "/brand/logo-full.png",
+  full: "/brand/logo-full-transparent.png",
   fullLight: "/brand/logo-full-light.png",
 };
 
@@ -30,7 +30,7 @@ export function BrandLockup({ className = "" }: { className?: string }) {
     <img
       src={LOGO.full}
       alt={`${BRAND.ar} — ${BRAND.en}`}
-      className={`mx-auto h-auto w-full max-w-[300px] ${className}`}
+      className={`mx-auto h-auto w-full max-w-[340px] ${className}`}
     />
   );
 }
@@ -44,7 +44,7 @@ export function BrandHeader() {
         aria-label={BRAND.ar}
         className="logo-glow flex items-center transition-transform duration-300 hover:-translate-y-0.5 active:scale-[0.98]"
       >
-        <img src={LOGO.lockupLight} alt={BRAND.ar} className="h-14 w-auto object-contain sm:h-16" />
+        <img src={LOGO.lockupLight} alt={BRAND.ar} className="h-16 w-auto object-contain sm:h-20" />
       </a>
     </header>
   );
